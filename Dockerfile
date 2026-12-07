@@ -1,13 +1,9 @@
 FROM php:8.4-cli
 
-# Install dependensi sistem & ekstensi PHP Laravel
+# Install dependensi sistem, Node.js, NPM, & ekstensi PHP Laravel
 RUN apt-get update && apt-get install -y \
-    git unzip curl libzip-dev libpng-dev libonig-dev libxml2-dev libicu-dev libpq-dev \
+    git unzip curl nodejs npm libzip-dev libpng-dev libonig-dev libxml2-dev libicu-dev libpq-dev \
     && docker-php-ext-install pdo_mysql pdo_pgsql mbstring exif pcntl bcmath gd intl zip
-
-# Install Node.js & NPM untuk build tampilan frontend
-RUN curl -fsSL https://nodesource.com | bash - \
-    && apt-get install -y nodejs
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
