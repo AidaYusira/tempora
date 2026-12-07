@@ -22,8 +22,8 @@ RUN mkdir -p storage/framework/sessions storage/framework/views storage/framewor
 ENV APP_KEY=base64:qW3eR5tY7uI9oP1aS3dF5gH7jK9lZ1xC3vB5nM7qW9e=
 ENV APP_ENV=production
 ENV APP_DEBUG=true
-ENV APP_URL=https://railway.app
-ENV ASSET_URL=https://railway.app
+ENV APP_URL=https://striking-balance-production.up.railway.app/
+ENV ASSET_URL=https://striking-balance-production.up.railway.app/
 
 EXPOSE 8080
 CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8080"]
