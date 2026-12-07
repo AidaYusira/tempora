@@ -20,4 +20,4 @@ RUN mkdir -p storage/framework/sessions storage/framework/views storage/framewor
     && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 8080
-CMD ["sh", "-c", "cp -n .env.example .env || true && php artisan serve --host=0.0.0.0 --port=8080"]
+CMD ["sh", "-c", "cp -n .env.example .env || true && php artisan key:generate --force && php artisan serve --host=0.0.0.0 --port=8080"]
