@@ -2,7 +2,7 @@ FROM php:8.4-cli
 
 # Install dependensi sistem & ekstensi PHP Laravel
 RUN apt-get update && apt-get install -y \
-    git unzip curl libzip-dev libpng-dev libonig-dev libxml2-dev libicu-dev \
+    git unzip curl libzip-dev libpng-dev libonig-dev libxml2-dev libicu-dev libpq-dev \
     && docker-php-ext-install pdo_mysql pdo_pgsql mbstring exif pcntl bcmath gd intl zip
 
 # Install Node.js & NPM untuk build tampilan frontend
