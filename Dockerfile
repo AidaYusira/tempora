@@ -19,5 +19,10 @@ RUN npm install && npm run build || true
 RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
+ENV APP_KEY=base64:qW3eR5tY7uI9oP1aS3dF5gH7jK9lZ1xC3vB5nM7qW9e=
+ENV APP_ENV=production
+ENV APP_DEBUG=true
+
 EXPOSE 8080
-CMD ["sh", "-c", "cp -n .env.example .env || true && php artisan key:generate --force && php artisan serve --host=0.0.0.0 --port=8080"]
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8080"]
+
