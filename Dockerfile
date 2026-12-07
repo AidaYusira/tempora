@@ -15,8 +15,9 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 RUN npm install && npm run build || true
 
-# Beri izin folder storage & cache Laravel
-RUN chmod -R 775 storage bootstrap/cache
+# Buat folder storage & cache Laravel yang kosong agar tidak hilang
+RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 8080
 CMD ["sh", "-c", "cp -n .env.example .env || true && php artisan serve --host=0.0.0.0 --port=8080"]
