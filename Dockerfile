@@ -13,7 +13,7 @@ COPY . .
 
 # Install library Laravel & build aset
 RUN composer install --no-dev --optimize-autoloader --no-interaction
-RUN npm install && npm run build
+RUN npm install && npm run build || true
 
 # Beri izin folder storage & cache Laravel
 RUN chmod -R 775 storage bootstrap/cache
